@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Olivier - CV</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: hidden;
+        }
+        .quadrant {
+            position: relative;
+            overflow-y: auto;
+        }
+        .skill-badge {
+            backdrop-filter: blur(8px);
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+        }
+        .skill-badge:hover {
+            transform: scale(1.05);
+        }
+        .skill-badge.has-photo {
+            box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.5);
+        }
+        
+        /* Hover preview styles */
+        .photo-preview {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            pointer-events: none;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+        }
+        .photo-preview.active {
+            display: block;
+            animation: fadeInQuick 0.2s;
+        }
+        .photo-preview img {
+            max-width: 90vw;
+            max-height: 90vh;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            border-radius: 12px;
+            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.8);
+            border: 3px solid white;
+        }
+        @keyframes fadeInQuick {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        
+        @media (max-width: 768px) {
+            .grid-quadrants {
+                grid-template-columns: 1fr !important;
+                grid-template-rows: auto !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-900">
+    
+    <!-- Header with personal info -->
+    <header class="bg-gradient-to-r from-slate-800 to-slate-900 text-white py-4 px-8 shadow-2xl">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-center items-center gap-4">
+            <div class="text-center md:text-left flex-1">
+                <h1 class="text-3xl md:text-4xl font-bold mb-1">OLIVIER</h1>
+                <div class="flex flex-col md:flex-row gap-2 md:gap-6 text-sm items-center">
+                    <span class="flex items-center gap-2">
+                        📞 +33 6 83 22 81 26
+                    </span>
+                    <a href="https://wa.me/33683228126" target="_blank" 
+                       class="flex items-center gap-2 hover:text-green-400 transition">
+                        💬 WhatsApp
+                    </a>
+                </div>
+            </div>
+            <div class="flex gap-4 items-center text-sm">
+                <span class="bg-blue-600/30 px-3 py-1 rounded-full">🇫🇷 French: C2</span>
+                <span class="bg-blue-600/30 px-3 py-1 rounded-full">🇬🇧 English: C2</span>
+                <span class="bg-blue-600/30 px-3 py-1 rounded-full">🇪🇸 Spanish: B2</span>
+            </div>
+            <div class="bg-white p-2 rounded-lg">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=80x80&data=https://wa.me/33683228126" 
+                     alt="WhatsApp QR" class="w-16 h-16 md:w-20 md:h-20">
+            </div>
+        </div>
+    </header>
+
+    <!-- 4 Quadrants Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 md:grid-rows-2 grid-quadrants h-[calc(100vh-100px)]">
+        
+        <!-- TECHNICAL Quadrant -->
+        <div id="technical" class="quadrant bg-gradient-to-br from-blue-900 to-blue-800 border-slate-700 md:border-r-2 md:border-b-2 border-b-2 p-8">
+            <h2 class="text-2xl md:text-3xl font-bold text-white mb-6 drop-shadow-lg text-center">TECHNICAL</h2>
+            <div class="flex flex-wrap gap-4 justify-center"></div>
+        </div>
+
+        <!-- PERSONAL Quadrant -->
+        <div id="personal" class="quadrant bg-gradient-to-br from-purple-900 to-purple-800 border-slate-700 md:border-b-2 border-b-2 p-8">
+            <h2 class="text-2xl md:text-3xl font-bold text-white mb-6 drop-shadow-lg text-center">PERSONAL</h2>
+            <div class="flex flex-wrap gap-4 justify-center"></div>
+        </div>
+
+        <!-- MANUAL Quadrant -->
+        <div id="manual" class="quadrant bg-gradient-to-br from-orange-900 to-orange-800 border-slate-700 md:border-r-2 border-b-2 md:border-b-0 p-8">
+            <h2 class="text-2xl md:text-3xl font-bold text-white mb-6 drop-shadow-lg text-center">MANUAL</h2>
+            <div class="flex flex-wrap gap-4 justify-center"></div>
+        </div>
+
+        <!-- INSIGHTS Quadrant -->
+        <div id="insights" class="quadrant bg-gradient-to-br from-green-900 to-green-800 p-8">
+            <h2 class="text-2xl md:text-3xl font-bold text-white mb-6 drop-shadow-lg text-center">INSIGHTS</h2>
+            <div class="flex flex-wrap gap-4 justify-center"></div>
+        </div>
+    </div>
+
+    <!-- Photo preview on hover -->
+    <div id="photoPreview" class="photo-preview">
+        <img id="previewImage" src="" alt="">
+    </div>
+
+    <script>
+        // Skills data - easy to modify
+        const skills = {
+            technical: ["Engineering", "Construction", "Renewable Energies", "Humanitarian", "Management", "Quality Process", "IT", "Data"],
+            personal: ["Investments", "Gym", "Meditation", "Scoutism","Nutrition"],
+            manual: ["Electricity", "Plumbing", "Plastering", "Welding", "Mechanics", "Roofing"],
+            insights: ["Philosophy", "Ecology", "Wisdoms", "Writings"]
+        };
+
+        const colors = {
+            technical: 'bg-blue-600/70',
+            personal: 'bg-purple-600/70',
+            manual: 'bg-orange-600/70',
+            insights: 'bg-green-600/70'
+        };
+
+        // Photo preview functionality
+        const preview = document.getElementById('photoPreview');
+        const previewImage = document.getElementById('previewImage');
+
+        function showPreview(filename, skillName, event) {
+            previewImage.src = filename;
+            previewImage.alt = skillName;
+            preview.classList.add('active');
+        }
+
+        function hidePreview() {
+            preview.classList.remove('active');
+        }
+
+        // Function to check if image exists
+        async function imageExists(filename) {
+            try {
+                const response = await fetch(filename, { method: 'HEAD' });
+                return response.ok;
+            } catch {
+                return false;
+            }
+        }
+
+        // Populate quadrants
+        async function populateQuadrant(category) {
+            const container = document.getElementById(category).querySelector('.flex');
+            const skillsList = skills[category];
+            const color = colors[category];
+
+            for (let skill of skillsList) {
+                const filename = skill.toLowerCase().replace(/\s+/g, '-') + '.jpg';
+                const hasImage = await imageExists(filename);
+                
+                // Create badge
+                const badge = document.createElement('span');
+                badge.className = `skill-badge ${color} text-white px-6 py-3 rounded-full text-base md:text-lg font-semibold ${hasImage ? 'has-photo' : ''}`;
+                badge.textContent = skill;
+                
+                if (hasImage) {
+                    badge.title = 'Hover to view photo';
+                    badge.onmouseenter = (e) => showPreview(filename, skill, e);
+                    badge.onmouseleave = hidePreview;
+                }
+                
+                container.appendChild(badge);
+            }
+        }
+
+        // Initialize all quadrants
+        window.addEventListener('load', async () => {
+            await Promise.all([
+                populateQuadrant('technical'),
+                populateQuadrant('personal'),
+                populateQuadrant('manual'),
+                populateQuadrant('insights')
+            ]);
+        });
+    </script>
+
+</body>
+</html>
